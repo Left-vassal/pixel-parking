@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pixel-parking": {
+      "command": "node",
+      "args": ["../../mcp/parking-mcp.mjs"]
+    }
+  }
+}

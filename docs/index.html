@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Parking · 16-Bit 像素停车场 | 信息整理与知识沉淀引擎</title>
+  <meta name="description" content="把堆积的对话与项目杂物停进 16-bit 像素停车场：5 级车型一眼辨轻重、4 档热度提醒、放行/砸碎双出口、8 类高危密钥本地保险箱。支持官方 Antigravity 桌面端、DSH 与跨平台任意项目。" />
+  <style>
+    :root {
+      --bg: #0b101b;
+      --bg-2: #111927;
+      --surface: #162032;
+      --surface-2: #1c2940;
+      --border: #334155;
+      --border-hi: #475569;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --amber: #facc15;
+      --cyan: #22d3ee;
+      --green: #22c55e;
+      --orange: #f97316;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(34, 211, 238, 0.08), transparent 42%),
+        radial-gradient(circle at 82% 8%, rgba(250, 204, 21, 0.07), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      line-height: 1.62;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* 16-Bit Arcade HUD Navigation */
+    .hud-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 16, 27, 0.94);
+      border-bottom: 3px solid var(--border);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .hud-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 58px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 15px;
+      color: #f8fafc;
+      letter-spacing: 0.04em;
+    }
+    .brand-tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      background: #422006;
+      border: 2px solid var(--amber);
+      color: #fef08a;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-links a { color: #cbd5e1; }
+    .nav-links a:hover { color: var(--amber); text-decoration: none; }
+    @media (max-width: 820px) { .nav-links { display: none; } }
+
+    .px-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 2px;
+      border: 2px solid var(--border-hi);
+      background: #243247;
+      color: #f8fafc;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16), inset 0 -2px 0 rgba(0, 0, 0, 0.36);
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .px-btn:hover { filter: brightness(1.12); text-decoration: none; }
+    .px-btn:active { transform: translateY(1px); }
+    .px-btn.is-green { background: #15803d; border-color: #22c55e; color: #f0fdf4; }
+    .px-btn.is-orange { background: #c2410c; border-color: #fb923c; color: #fff7ed; }
+    .px-btn.is-blue { background: #1d4ed8; border-color: #60a5fa; color: #eff6ff; }
+    .px-btn.is-amber { background: #a16207; border-color: #facc15; color: #fefce8; }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 24px;
+      text-align: center;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      background: #083344;
+      border: 2px solid var(--cyan);
+      color: #67e8f9;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+    .hero p.lead {
+      max-width: 760px;
+      margin: 0 auto 20px;
+      color: #cbd5e1;
+      font-size: 15.5px;
+    }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .hero-frame {
+      border: 3px solid var(--border-hi);
+      background: var(--surface);
+      padding: 6px;
+      box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
+    }
+    .hero-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      image-rendering: auto;
+    }
+
+    /* 5 Arcade KPI Stat Tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 22px 0 42px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 14px;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.05), 0 4px 0 rgba(0, 0, 0, 0.3);
+      text-align: left;
+    }
+    .kpi-num {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--amber);
+      line-height: 1.15;
+    }
+    .kpi-num.is-cyan { color: var(--cyan); }
+    .kpi-num.is-green { color: var(--green); }
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 4px;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Section Headings & Pixel Panels */
+    section.block {
+      padding: 26px 0 38px;
+      border-top: 2px dashed rgba(71, 85, 105, 0.55);
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sec-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(21px, 3vw, 28px);
+      color: #f8fafc;
+    }
+    .sec-lead {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 780px;
+    }
+
+    .pixel-box {
+      border: 3px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.05), 0 6px 0 rgba(0, 0, 0, 0.34);
+    }
+    .pixel-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 2px solid var(--border-hi);
+      background: #0d1522;
+    }
+
+    /* Live Playground Styles */
+    .pg-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #1b273a;
+      border-bottom: 2px solid var(--border);
+      margin: -16px -16px 12px;
+    }
+    .pg-hud-left, .pg-hud-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pg-hud-title {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .pg-heat-pill, .pg-stat-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 2px solid var(--border-hi);
+      background: #0f172a;
+      color: #cbd5e1;
+    }
+    .pg-heat-pill.is-overheat { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
+    .pg-heat-pill.is-hot { background: #7c2d12; border-color: #f97316; color: #ffedd5; }
+    .pg-heat-pill.is-warm { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
+    .pg-heat-pill.is-calm { background: #14532d; border-color: #22c55e; color: #dcfce7; }
+    .pg-stat-pill { border-color: #0891b2; background: #083344; color: #67e8f9; }
+    .pg-stage {
+      border: 2px solid var(--border-hi);
+      background: #1a2433;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .pg-stage.is-overheat {
+      border-color: var(--red);
+      box-shadow: inset 0 0 20px rgba(239, 68, 68, 0.25);
+    }
+    .pg-cards-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.9fr);
+      gap: 12px;
+    }
+    @media (max-width: 860px) {
+      .pg-cards-grid { grid-template-columns: 1fr; }
+    }
+    .pg-card-list { display: flex; flex-direction: column; gap: 8px; }
+    .pg-card {
+      border: 2px solid var(--border);
+      background: #1b2638;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pg-card.is-selected { border-color: var(--amber); }
+    .pg-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pg-card-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+    .pg-bay-code {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      background: #0f172a;
+      color: var(--amber);
+      border: 1.5px solid var(--border-hi);
+      flex: none;
+    }
+    .pg-sprite {
+      display: inline-flex;
+      width: 28px;
+      height: 20px;
+      flex: none;
+    }
+    .pg-sprite.is-md { width: 52px; height: 36px; }
+    .pg-sprite svg { width: 100%; height: 100%; image-rendering: pixelated; }
+    .pg-card-meta-wrap { min-width: 0; }
+    .pg-card-title { font-size: 13px; font-weight: 700; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pg-card-sub { font-size: 11px; color: var(--muted); }
+    .pg-card-acts { display: flex; gap: 5px; flex-wrap: wrap; }
+    .pg-card-note {
+      font-size: 11.5px;
+      padding: 5px 8px;
+      background: #111927;
+      border-left: 3px solid var(--cyan);
+      color: #cbd5e1;
+    }
+    .pg-log-box {
+      border: 2px solid var(--border);
+      background: #101826;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pg-log-head {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+    .pg-log-items {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      flex: 1 1 auto;
+    }
+    .pg-log-row {
+      padding: 5px 7px;
+      background: #162032;
+      border-left: 3px solid var(--green);
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+    .pg-empty {
+      text-align: center;
+      padding: 26px 12px;
+      border: 2px dashed var(--border);
+      background: #101826;
+    }
+    .pg-empty-title { font-size: 14px; font-weight: 700; color: var(--green); margin-top: 8px; }
+    .pg-empty-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Two-column Cards & Tables */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .tier-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tier-item {
+      border: 2px solid var(--border);
+      background: #101826;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tier-item strong { color: #f8fafc; font-size: 13px; }
+    .tier-item span { font-size: 11.5px; color: var(--muted); }
+
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .cmp-table th, .cmp-table td {
+      border: 2px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .cmp-table th {
+      background: #1b273a;
+      color: #f8fafc;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .cmp-table td.hi {
+      background: rgba(34, 211, 238, 0.08);
+      color: #ecfeff;
+      font-weight: 600;
+    }
+
+    details.fold {
+      margin-top: 14px;
+      border: 2px solid var(--border);
+      background: #101826;
+      padding: 10px 14px;
+    }
+    details.fold summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--amber);
+    }
+    details.fold .fold-body {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    pre.code-block {
+      margin: 10px 0 0;
+      padding: 12px;
+      background: #080d16;
+      border: 2px solid var(--border);
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    footer.site-footer {
+      border-top: 3px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0 34px;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="hud-nav">
+    <div class="wrap hud-nav-inner">
+      <div class="brand">
+        <span id="nav-logo-sprite" class="pg-sprite"></span>
+        <span>PIXEL PARKING</span>
+        <span class="brand-tag">16-BIT</span>
+      </div>
+      <div class="nav-links">
+        <a href="#playground">现场试玩</a>
+        <a href="#how-it-works">原理与车型</a>
+        <a href="#compare">能力对比</a>
+        <a href="#vault">安全保险箱</a>
+        <a href="#install">三端部署</a>
+      </div>
+      <div>
+        <a class="px-btn is-blue" href="https://github.com/Left-vassal/pixel-parking" target="_blank" rel="noopener">GitHub 源码</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="hero-kicker">ZERO NPM INSTALL · NODE 22+ · ANTIGRAVITY PLUGIN</span>
+      <h1>把堆积的 AI 对话与杂物，变成一眼看清的 16-Bit 像素停车场</h1>
+      <p class="lead">
+        聊天越用越多、桌面和收件箱越来越乱？Pixel Parking 用一座 60fps 复古像素停车场，把杂乱文件与归档对话按体量变成 5 种车型：不需要的直接<strong>绿灯放行</strong>，有价值的用液压锤<strong>砸扁提炼 5% 精华规则</strong>写入项目大脑。
+      </p>
+      <div class="hero-cta">
+        <a class="px-btn is-green" href="#playground">立即在网页试玩停车场</a>
+        <a class="px-btn is-amber" href="#install">30 秒装进官方 Antigravity / 本地终端</a>
+        <a class="px-btn" href="https://github.com/Left-vassal/dsh-antigravity-mode" target="_blank" rel="noopener">配套工作台 DSH Antigravity Mode</a>
+      </div>
+      <div class="hero-frame">
+        <img src="./assets/hero-banner.png" alt="Pixel Parking 16-bit 暮色像素停车场全景主视觉" />
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">5 级车型</div>
+          <div class="kpi-label">体积/轮次一眼辨轻重</div>
+          <div class="kpi-sub">迷你跑车到冒烟巨型矿卡，重点永远排第一眼。</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num is-cyan">0 / 12 / 60fps</div>
+          <div class="kpi-label">后台 0% 占用智能调频</div>
+          <div class="kpi-sub">平时 12fps 省电微晃，动画升至 60fps，切走立刻休眠。</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num is-green">仅留 5%</div>
+          <div class="kpi-label">防旧覆盖新 · 分层沉淀</div>
+          <div class="kpi-sub">先读现行规则，过期冲突直接拦截，只提炼真正有用的经验。</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">8 类密钥</div>
+          <div class="kpi-label">归档本地保险箱拦截</div>
+          <div class="kpi-sub">私钥、API Key、恢复码自动脱敏转存 0600 本地保险箱。</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num is-cyan">0 依赖</div>
+          <div class="kpi-label">跨电脑 / 官方端直连</div>
+          <div class="kpi-sub">Node.js 22+ 原生即跑，只读官方桌面库，绝不篡改原数据。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground" class="block">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Interactive Demo Stage</span>
+          <h2>可现场游玩的 60fps 像素停车场演练台</h2>
+          <p class="sec-lead">无需安装任何软件，直接在下面点按「AI 一键预分拣」「放行」「回收」或归位文件，实时观看绿灯抬杆驶离与液压锤砸扁爆知识晶体的完整动效。</p>
+        </div>
+      </div>
+      <div id="playground-mount" class="pixel-box"></div>
+    </section>
+
+    <section id="how-it-works" class="block">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Architecture &amp; Fleet</span>
+          <h2>三秒看懂停车场怎么替你整理信息</h2>
+          <p class="sec-lead">就像城市交通调度中心：把“暂存待办”和“正式知识库”物理隔离，防止半成品和过期聊天记录直接污染你正在干活的项目。</p>
+        </div>
+      </div>
+      <div class="pixel-box">
+        <img class="pixel-img" src="./assets/diorama-panoramic.png" alt="等轴测 16-bit 像素停车场全流程原理大图" />
+        <p style="margin:12px 0 4px;"><strong>ELI5 简明版：</strong>杂乱文件和旧对话自动开进 <code>_inbox/</code> 停车场；小文件是跑车，超长讨论是冒烟矿卡；你只要决定「绿灯放行」或「砸碎提炼成知识晶体」，剩下的索引、记录和脱敏全由系统自动跑完。</p>
+        <details class="fold">
+          <summary>展开详细版：三层分拣漏斗与「防旧覆盖新」铁律</summary>
+          <div class="fold-body">
+            <ul>
+              <li><strong>入口暂存层</strong>：文件进入 <code>_inbox/</code>，已归档对话按项目归属自动识别（自动排除 <code>tidy-log.md</code> 与 <code>curation-draft.json</code>，不会把系统日志误算作一辆车）。</li>
+              <li><strong>5 级车型 + 4 档热度</strong>：0 辆冷静、1–2 辆微温、3–5 辆偏热、≥6 辆红温冒烟闪烁，提醒你该做一次 30 秒清场。</li>
+              <li><strong>防旧覆盖新铁律</strong>：整理前先读现行 <code>AGENTS.md</code> 与 <code>docs/contracts/</code>；历史对话里已经被淘汰的做法直接标为「冲突拦截·已过时」放行消号，绝不倒灌回流。</li>
+              <li><strong>双出口闭环</strong>：不需要的放行消号（零文档改动）；有价值的按重要性分层：高频硬禁令写入常驻规则层，长篇文档归入 <code>docs/</code>，原始附件移入 <code>archive/</code> 并自动写入 <code>_INDEX.md</code>。</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div style="height:18px;"></div>
+
+      <div class="split-grid">
+        <div class="pixel-box">
+          <span class="sec-tag">5 Vehicle Tiers</span>
+          <h3 style="margin:0 0 10px;color:#f8fafc;">5 种复古像素车型：一眼分清体量</h3>
+          <img class="pixel-img" src="./assets/fleet-5-tiers.png" alt="5 级像素车型图鉴" />
+          <div class="tier-strip" id="tier-strip-mount"></div>
+        </div>
+        <div class="pixel-box">
+          <span class="sec-tag">Dual Exit Protocol</span>
+          <h3 style="margin:0 0 10px;color:#f8fafc;">双出口机制：放行 zero-diff vs 回收晶体</h3>
+          <img class="pixel-img" src="./assets/action-release-vs-recycle.png" alt="放行与液压回收对决图" />
+          <p style="margin:12px 0 4px;font-size:13.5px;">
+            <strong>左边 · 放行：</strong>抬杆绿灯驶离，只更新本地独立消号游标，<strong>一个字都不会改动你的项目文档</strong>，保证已淘汰的废话不会再冒出来。
+          </p>
+          <p style="margin:6px 0 0;font-size:13.5px;">
+            <strong>右边 · 回收：</strong>黄黑液压重锤砸扁小车，压缩成 6 颗发光知识晶体飞入知识库——只提炼 5% 真正可复用的避坑规则与接口契约。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="block">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Capability Benchmark</span>
+          <h2>为什么它能把混乱变成秩序？横向能力对比</h2>
+          <p class="sec-lead">对比传统人工建文件夹、聊天记录无限堆积、以及普通 AI 一键总结，Pixel Parking 把“可视化调度 + 安全防回流”做到了工作流级确定性。</p>
+        </div>
+      </div>
+      <div class="pixel-box" style="overflow-x:auto;">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>传统人工建文件夹</th>
+              <th>聊天记录直接堆积</th>
+              <th>普通 AI 自动总结</th>
+              <th>Pixel Parking 像素停车场</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>积压感知方式</strong></td>
+              <td>点开目录才知道多乱</td>
+              <td>历史越滚越长完全无感</td>
+              <td>盲目把旧记录全总结一遍</td>
+              <td class="hi">5 级车型 + 4 档热度灯（红温冒烟一眼告警）</td>
+            </tr>
+            <tr>
+              <td><strong>过期结论防倒灌</strong></td>
+              <td>靠人脑记哪份已作废</td>
+              <td>搜到旧结论极易误信执行</td>
+              <td>常把几个月前的旧写法重新写回文档</td>
+              <td class="hi">防旧覆盖新铁律：先读现行基准，冲突直接拦截放行</td>
+            </tr>
+            <tr>
+              <td><strong>知识提炼信噪比</strong></td>
+              <td>经常整篇备份，检索噪音大</td>
+              <td>95% 寒暄与试错过程淹没结论</td>
+              <td>生成又长又水的“正确的废话”</td>
+              <td class="hi">只留 5% 精华，硬禁令进规则层、长篇进 docs、原稿冷归档</td>
+            </tr>
+            <tr>
+              <td><strong>密钥泄露风险</strong></td>
+              <td>极易把测试 Key 一并提交 Git</td>
+              <td>对话中贴过的密钥长期裸奔</td>
+              <td>总结时可能直接复述密钥</td>
+              <td class="hi">内置 8 类高危凭证扫描，归档自动脱敏锁进 0600 本地保险箱</td>
+            </tr>
+            <tr>
+              <td><strong>系统资源与跨端</strong></td>
+              <td>纯手工零自动化</td>
+              <td>切项目翻找困难</td>
+              <td>绑定单一桌面客户端</td>
+              <td class="hi">零依赖 Node 22+、后台 0% CPU、兼容官方 Antigravity / DSH / 通用目录</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="vault" class="block">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Local Secret Quarantine</span>
+          <h2>8 类高危密钥本地保险箱：把风险拦在归档之前</h2>
+          <p class="sec-lead">文件移入 <code>archive/</code> 或手动触发扫描时，系统在本地离线识别 8 类敏感凭证，原位置换为安全占位符，明文仅锁入权限为 <code>0600</code> 的本地保险箱日志。</p>
+        </div>
+      </div>
+      <div class="pixel-box">
+        <div class="split-grid" style="align-items:center;">
+          <img class="pixel-img" src="./assets/security-vault-pixel.png" alt="16-bit 像素风安全保险箱守卫图" />
+          <div>
+            <p style="margin-top:0;"><strong>拦截范围覆盖 8 类常见凭证：</strong></p>
+            <ul style="padding-left:18px;margin:8px 0 14px;color:#cbd5e1;font-size:13.5px;">
+              <li>PEM / RSA / OpenSSH / PGP 私钥块</li>
+              <li>OpenAI / Anthropic API Key (<code>sk-*</code>)</li>
+              <li>Google API Key (<code>AIza*</code>) 与 AWS Access Key (<code>AKIA*</code>)</li>
+              <li>GitHub Token / PAT (<code>ghp_*</code>, <code>github_pat_*</code>)</li>
+              <li>Slack Token、HTTP Bearer Token 与密码 / 恢复码赋值字段</li>
+            </ul>
+            <pre class="code-block"># 一键扫描任意项目收件箱（默认只读预览；加 --apply 自动脱敏转存）
+npx pixel-parking --vault-scan /path/to/your-project</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="block">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Cross-Platform &amp; Official Plugin</span>
+          <h2>三端适配：官方 Antigravity 桌面端、DSH 与通用目录全支持</h2>
+          <p class="sec-lead">不锁死任何特定宿主，只要有 Node.js 22+（零 <code>npm install</code>），macOS / Windows / Linux 都能在 30 秒内跑起来。</p>
+        </div>
+      </div>
+      <div class="pixel-box">
+        <img class="pixel-img" src="./assets/cross-platform-pixel.png" alt="跨平台与三端接入空间站图" />
+        <div class="split-grid" style="margin-top:16px;">
+          <div class="tier-item">
+            <strong>模式 1 · 官方 Antigravity 桌面端 / CLI</strong>
+            <span>以<strong>严格只读</strong>方式读取官方索引库发现待整理对话；消号游标存在独立 <code>~/.pixel-parking/state.json</code>（绝不篡改官方数据库）；配套插件与 5 个 MCP 工具让官方 AI 直接帮你分拣。</span>
+            <pre class="code-block">git clone https://github.com/Left-vassal/pixel-parking.git
+cd pixel-parking
+./install.sh          # 自动安装插件与 MCP 至 ~/.gemini/config/plugins/
+node bin/pixel-parking.mjs</pre>
+          </div>
+          <div class="tier-item">
+            <strong>模式 2 · 通用项目目录 / 即刻体验 Demo</strong>
+            <span>脱离特定客户端：Claude Code、Codex、Cursor、Obsidian 任意目录皆可用，一键生成标准目录骨架并启动 60fps 控制台。</span>
+            <pre class="code-block"># 零配置秒开 60fps 演练沙盒（不修改任何真实文件）
+node bin/pixel-parking.mjs --demo
+
+# 或针对任意项目初始化骨架并启动
+node bin/pixel-parking.mjs --mode universal --cwd /path/to/project</pre>
+          </div>
+        </div>
+        <details class="fold">
+          <summary>展开详细版：官方 Antigravity 插件暴露的 5 个标准 MCP 工具</summary>
+          <div class="fold-body">
+            <ul>
+              <li><code>parking_status</code>：读取项目热度、待处理车辆数，并支持一键补全目录骨架。</li>
+              <li><code>parking_list_pending</code>：列出带车位号（<code>A01</code>/<code>B01</code>）、5 级车型与已有预分拣建议的清单。</li>
+              <li><code>parking_write_draft</code>：把 AI 拟提炼的一句话摘要写入 <code>_inbox/curation-draft.json</code> 供人机协同审阅。</li>
+              <li><code>parking_move_inbox_file</code>：把杂物归位到 <code>docs/</code>、<code>assets/</code> 或 <code>archive/</code>（进冷归档自动触发安全脱敏）。</li>
+              <li><code>parking_mark_curated</code>：把已放行或提炼完的对话登记到独立游标消号，保持停车场冷静。</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>Pixel Parking</strong> · 16-Bit Pixel-Art Knowledge &amp; Inbox Triage Lot · MIT License</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="https://github.com/Left-vassal/pixel-parking" target="_blank" rel="noopener">GitHub: Left-vassal/pixel-parking</a>
+        <a href="https://github.com/Left-vassal/dsh-antigravity-mode" target="_blank" rel="noopener">DSH Antigravity Mode</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { createSpriteNode, mountPixelPlayground } from './pixel-playground.js';
+
+    const navLogo = document.getElementById('nav-logo-sprite');
+    if (navLogo) navLogo.append(createSpriteNode('mining', 'xs'));
+
+    const tiers = [
+      { type: 'sports', name: '迷你跑车', file: '文件 < 50 KB', chat: '对话 < 10 步' },
+      { type: 'sedan',  name: '复古轿车', file: '50 – 500 KB', chat: '10 – 23 步' },
+      { type: 'van',    name: '厢式货车', file: '500 KB – 5 MB', chat: '24 – 43 步' },
+      { type: 'truck',  name: '重型大货车', file: '5 – 50 MB / 目录', chat: '44 – 79 步' },
+      { type: 'mining', name: '巨型矿卡', file: '文件 ≥ 50 MB', chat: '对话 ≥ 80 步' }
+    ];
+    const strip = document.getElementById('tier-strip-mount');
+    if (strip) {
+      for (const t of tiers) {
+        const card = document.createElement('div');
+        card.className = 'tier-item';
+        const sp = createSpriteNode(t.type, 'md');
+        const title = document.createElement('strong');
+        title.textContent = t.name;
+        const d1 = document.createElement('span');
+        d1.textContent = t.file;
+        const d2 = document.createElement('span');
+        d2.textContent = t.chat;
+        card.append(sp, title, d1, d2);
+        strip.append(card);
+      }
+    }
+
+    mountPixelPlayground(document.getElementById('playground-mount'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "pixel-parking",
+  "description": "16-bit pixel-art AI conversation & inbox triage parking lot with read-only Antigravity discovery, curation draft previews, and local secret quarantine.",
+  "author": {
+    "name": "Left-vassal",
+    "url": "https://github.com/Left-vassal"
+  },
+  "homepage": "https://left-vassal.github.io/pixel-parking/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Left-vassal/pixel-parking"
+  }
+}

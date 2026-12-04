@@ -1,0 +1,33 @@
+{
+  "name": "pixel-parking",
+  "version": "1.0.0",
+  "description": "16-bit pixel-art AI conversation & inbox triage parking lot with 60fps canvas diorama, official Antigravity plugin, and local secret vault.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Left-vassal",
+  "homepage": "https://left-vassal.github.io/pixel-parking/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Left-vassal/pixel-parking.git"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "bin": {
+    "pixel-parking": "./bin/pixel-parking.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/pixel-parking.mjs",
+    "demo": "node ./bin/pixel-parking.mjs --demo",
+    "test": "node ./test/run-tests.mjs"
+  },
+  "keywords": [
+    "antigravity",
+    "pixel-art",
+    "knowledge-management",
+    "mcp",
+    "ai-workflow",
+    "inbox-triage",
+    "zero-dependency"
+  ]
+}
