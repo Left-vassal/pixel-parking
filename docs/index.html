@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pixel Parking · 16-Bit 像素停车场 | 信息整理与知识沉淀引擎</title>
-  <meta name="description" content="把堆积的对话与项目杂物停进 16-bit 像素停车场：5 级车型一眼辨轻重、4 档热度提醒、放行/砸碎双出口、8 类高危密钥本地保险箱。支持官方 Antigravity 桌面端、DSH 与跨平台任意项目。" />
+  <title>Pixel Parking · 像素停车场 | 专门整理「回头再看」的 AI 对话与杂乱暂存文件</title>
+  <meta name="description" content="专门整理平时归档的 AI 对话记录和杂乱暂存文件：按体量停成 5 种小车，点两下决定「放行（移出待办、不改原文档）」还是「回收提炼（把精华经验写入项目文档）」，全程纯本地运行。" />
   <style>
     :root {
       --bg: #0b101b;
@@ -33,12 +33,12 @@
         var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
-      line-height: 1.62;
+      line-height: 1.65;
     }
     a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* 16-Bit Arcade HUD Navigation */
+    /* Navigation HUD */
     .hud-nav {
       position: sticky;
       top: 0;
@@ -120,28 +120,38 @@
     }
     .hero-kicker {
       display: inline-block;
-      font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 12px;
       background: #083344;
       border: 2px solid var(--cyan);
       color: #67e8f9;
       margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(28px, 4.4vw, 44px);
-      line-height: 1.2;
-      margin: 0 0 12px;
+      font-size: clamp(26px, 4.2vw, 42px);
+      line-height: 1.24;
+      margin: 0 0 14px;
       color: #f8fafc;
       letter-spacing: -0.01em;
     }
     .hero p.lead {
-      max-width: 760px;
-      margin: 0 auto 20px;
-      color: #cbd5e1;
+      max-width: 780px;
+      margin: 0 auto 14px;
+      color: #e2e8f0;
       font-size: 15.5px;
     }
+    .hero-req {
+      max-width: 760px;
+      margin: 0 auto 20px;
+      padding: 10px 14px;
+      background: #101826;
+      border: 2px solid var(--border);
+      font-size: 13.5px;
+      color: #cbd5e1;
+      text-align: left;
+    }
+    .hero-req strong { color: var(--amber); }
     .hero-cta {
       display: flex;
       justify-content: center;
@@ -159,7 +169,6 @@
       display: block;
       width: 100%;
       height: auto;
-      image-rendering: auto;
     }
 
     /* 5 Arcade KPI Stat Tiles */
@@ -177,24 +186,23 @@
       text-align: left;
     }
     .kpi-num {
-      font-family: var(--mono);
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--amber);
-      line-height: 1.15;
+      line-height: 1.2;
     }
     .kpi-num.is-cyan { color: var(--cyan); }
     .kpi-num.is-green { color: var(--green); }
     .kpi-label {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #f8fafc;
       margin-top: 4px;
     }
     .kpi-sub {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     /* Section Headings & Pixel Panels */
@@ -211,12 +219,10 @@
       margin-bottom: 16px;
     }
     .sec-tag {
-      font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--amber);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0.04em;
       display: block;
       margin-bottom: 4px;
     }
@@ -246,7 +252,7 @@
       background: #0d1522;
     }
 
-    /* Live Playground Styles */
+    /* Interactive Demo Playground Styles */
     .pg-hud {
       display: flex;
       align-items: center;
@@ -265,8 +271,7 @@
       gap: 8px;
     }
     .pg-hud-title {
-      font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #f8fafc;
     }
@@ -349,8 +354,8 @@
     .pg-card-sub { font-size: 11px; color: var(--muted); }
     .pg-card-acts { display: flex; gap: 5px; flex-wrap: wrap; }
     .pg-card-note {
-      font-size: 11.5px;
-      padding: 5px 8px;
+      font-size: 12px;
+      padding: 6px 8px;
       background: #111927;
       border-left: 3px solid var(--cyan);
       color: #cbd5e1;
@@ -364,8 +369,7 @@
       gap: 8px;
     }
     .pg-log-head {
-      font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--cyan);
     }
@@ -373,12 +377,11 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12px;
       flex: 1 1 auto;
     }
     .pg-log-row {
-      padding: 5px 7px;
+      padding: 6px 8px;
       background: #162032;
       border-left: 3px solid var(--green);
       color: #e2e8f0;
@@ -408,13 +411,36 @@
     .tier-item {
       border: 2px solid var(--border);
       background: #101826;
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-    .tier-item strong { color: #f8fafc; font-size: 13px; }
-    .tier-item span { font-size: 11.5px; color: var(--muted); }
+    .tier-item strong { color: #f8fafc; font-size: 13.5px; }
+    .tier-item span { font-size: 12px; color: var(--muted); }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .faq-card {
+      border: 2px solid var(--border);
+      background: #101826;
+      padding: 12px;
+    }
+    .faq-card strong {
+      display: block;
+      color: var(--amber);
+      font-size: 13.5px;
+      margin-bottom: 5px;
+    }
+    .faq-card p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
 
     .cmp-table {
       width: 100%;
@@ -431,8 +457,7 @@
     .cmp-table th {
       background: #1b273a;
       color: #f8fafc;
-      font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12.5px;
     }
     .cmp-table td.hi {
       background: rgba(34, 211, 238, 0.08);
@@ -449,7 +474,7 @@
     details.fold summary {
       cursor: pointer;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--amber);
     }
     details.fold .fold-body {
@@ -493,14 +518,14 @@
       <div class="brand">
         <span id="nav-logo-sprite" class="pg-sprite"></span>
         <span>PIXEL PARKING</span>
-        <span class="brand-tag">16-BIT</span>
+        <span class="brand-tag">本地整理工具</span>
       </div>
       <div class="nav-links">
-        <a href="#playground">现场试玩</a>
-        <a href="#how-it-works">原理与车型</a>
-        <a href="#compare">能力对比</a>
-        <a href="#vault">安全保险箱</a>
-        <a href="#install">三端部署</a>
+        <a href="#playground">在线演示</a>
+        <a href="#how-it-works">工作原理</a>
+        <a href="#compare">省事对比</a>
+        <a href="#vault">隐私安全</a>
+        <a href="#install">本地部署</a>
       </div>
       <div>
         <a class="px-btn is-blue" href="https://github.com/Left-vassal/pixel-parking" target="_blank" rel="noopener">GitHub 源码</a>
@@ -510,45 +535,50 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="hero-kicker">ZERO NPM INSTALL · NODE 22+ · ANTIGRAVITY PLUGIN</span>
-      <h1>把堆积的 AI 对话与杂物，变成一眼看清的 16-Bit 像素停车场</h1>
+      <span class="hero-kicker">开源免费 · 纯本地运行 · 支持 macOS / Windows / Linux</span>
+      <h1>把堆着「回头再看」的 AI 对话和杂乱文件，停进一座像素停车场</h1>
       <p class="lead">
-        聊天越用越多、桌面和收件箱越来越乱？Pixel Parking 用一座 60fps 复古像素停车场，把杂乱文件与归档对话按体量变成 5 种车型：不需要的直接<strong>绿灯放行</strong>，有价值的用液压锤<strong>砸扁提炼 5% 精华规则</strong>写入项目大脑。
+        专门整理你平时随手归档、想着「回头再看」的 AI 对话记录，以及项目里堆着的杂乱暂存文件。
+        它按体量把待办停成 5 种像素小车，轻重缓急一眼看清；
+        点两下就能决定 <strong>「放行」</strong>（移出待办、绝不改动原文档）还是 <strong>「回收提炼」</strong>（把有用的经验整理进项目文档）。
       </p>
+      <div class="hero-req">
+        <strong>使用门槛说明：</strong>需要本机装有 <strong>Node.js 22+</strong>（无需额外下载第三方依赖包），全程纯本地运行、数据不上传云端。支持独立接入官方 Antigravity 桌面端（仅只读读取，绝不改动原库）、DSH 工作台，或任意普通项目文件夹。
+      </div>
       <div class="hero-cta">
-        <a class="px-btn is-green" href="#playground">立即在网页试玩停车场</a>
-        <a class="px-btn is-amber" href="#install">30 秒装进官方 Antigravity / 本地终端</a>
-        <a class="px-btn" href="https://github.com/Left-vassal/dsh-antigravity-mode" target="_blank" rel="noopener">配套工作台 DSH Antigravity Mode</a>
+        <a class="px-btn is-green" href="#playground">体验在线交互演示</a>
+        <a class="px-btn is-amber" href="#install">3 步本地安装与启动</a>
+        <a class="px-btn" href="https://github.com/Left-vassal/dsh-antigravity-mode" target="_blank" rel="noopener">配套桌面工作台 DSH Antigravity Mode</a>
       </div>
       <div class="hero-frame">
-        <img src="./assets/hero-banner.png" alt="Pixel Parking 16-bit 暮色像素停车场全景主视觉" />
+        <img src="./assets/hero-banner.png" alt="Pixel Parking 像素停车场暮色全景图" />
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-num">5 级车型</div>
-          <div class="kpi-label">体积/轮次一眼辨轻重</div>
-          <div class="kpi-sub">迷你跑车到冒烟巨型矿卡，重点永远排第一眼。</div>
+          <div class="kpi-num">5 种车型</div>
+          <div class="kpi-label">体积与轮数一眼辨轻重</div>
+          <div class="kpi-sub">小文件停成跑车，超长讨论停成矿卡，大头重点排在最前面。</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-num is-cyan">0 / 12 / 60fps</div>
-          <div class="kpi-label">后台 0% 占用智能调频</div>
-          <div class="kpi-sub">平时 12fps 省电微晃，动画升至 60fps，切走立刻休眠。</div>
+          <div class="kpi-num is-cyan">智能省电</div>
+          <div class="kpi-label">切后台自动暂停渲染</div>
+          <div class="kpi-sub">操作时 60fps 流畅过渡，切到后台或滚出画面自动暂停渲染，平时几乎不耗电。</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-num is-green">仅留 5%</div>
-          <div class="kpi-label">防旧覆盖新 · 分层沉淀</div>
-          <div class="kpi-sub">先读现行规则，过期冲突直接拦截，只提炼真正有用的经验。</div>
+          <div class="kpi-num is-green">防旧覆盖新</div>
+          <div class="kpi-label">永远以最新规则为准</div>
+          <div class="kpi-sub">整理前先读你最新定好的规则，不让半年前的旧结论倒回来捣乱。</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-num">8 类密钥</div>
-          <div class="kpi-label">归档本地保险箱拦截</div>
-          <div class="kpi-sub">私钥、API Key、恢复码自动脱敏转存 0600 本地保险箱。</div>
+          <div class="kpi-num">8 类识别</div>
+          <div class="kpi-label">密码与 API 密钥防泄露</div>
+          <div class="kpi-sub">归档时自动拦截常见密码和密钥，原样锁进本机私人保险箱，随时可查回。</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-num is-cyan">0 依赖</div>
-          <div class="kpi-label">跨电脑 / 官方端直连</div>
-          <div class="kpi-sub">Node.js 22+ 原生即跑，只读官方桌面库，绝不篡改原数据。</div>
+          <div class="kpi-num is-cyan">纯本地运行</div>
+          <div class="kpi-label">多系统各自独立部署</div>
+          <div class="kpi-sub">装好 Node.js 22+ 即可启动，无需额外安装包，支持 macOS / Windows / Linux。</div>
         </div>
       </div>
     </section>
@@ -556,9 +586,9 @@
     <section id="playground" class="block">
       <div class="sec-head">
         <div>
-          <span class="sec-tag">Interactive Demo Stage</span>
-          <h2>可现场游玩的 60fps 像素停车场演练台</h2>
-          <p class="sec-lead">无需安装任何软件，直接在下面点按「AI 一键预分拣」「放行」「回收」或归位文件，实时观看绿灯抬杆驶离与液压锤砸扁爆知识晶体的完整动效。</p>
+          <span class="sec-tag">在线交互演示</span>
+          <h2>无需安装，直接在线体验整理流程</h2>
+          <p class="sec-lead">点按下方卡片的「AI 自动预分类」「放行」「回收提炼」或文件归位按钮，直接查看待办提醒与动画反馈。</p>
         </div>
       </div>
       <div id="playground-mount" class="pixel-box"></div>
@@ -567,22 +597,24 @@
     <section id="how-it-works" class="block">
       <div class="sec-head">
         <div>
-          <span class="sec-tag">Architecture &amp; Fleet</span>
-          <h2>三秒看懂停车场怎么替你整理信息</h2>
-          <p class="sec-lead">就像城市交通调度中心：把“暂存待办”和“正式知识库”物理隔离，防止半成品和过期聊天记录直接污染你正在干活的项目。</p>
+          <span class="sec-tag">工作方式与车型</span>
+          <h2>一分钟看懂它怎么帮你整理项目</h2>
+          <p class="sec-lead">就像给工作台设一个“收件暂存区”：没过目的草稿和旧对话先停在停车场，不会直接混进你正在干活的正式目录。</p>
         </div>
       </div>
       <div class="pixel-box">
-        <img class="pixel-img" src="./assets/diorama-panoramic.png" alt="等轴测 16-bit 像素停车场全流程原理大图" />
-        <p style="margin:12px 0 4px;"><strong>ELI5 简明版：</strong>杂乱文件和旧对话自动开进 <code>_inbox/</code> 停车场；小文件是跑车，超长讨论是冒烟矿卡；你只要决定「绿灯放行」或「砸碎提炼成知识晶体」，剩下的索引、记录和脱敏全由系统自动跑完。</p>
+        <img class="pixel-img" src="./assets/diorama-panoramic.png" alt="像素停车场分拣流程示意图" />
+        <p style="margin:12px 0 4px;">
+          杂乱暂存文件和已归档对话会自动停进停车场：小文件对应迷你跑车，几十轮长讨论对应大型矿卡。你只需决定哪些直接<strong>「放行」</strong>（移出待办、绝不改动原文档），哪些值得<strong>「回收提炼」</strong>（抽取出真正有用的经验写入项目文档），剩下的目录归位、清单登记和密钥防护全部自动完成。
+        </p>
         <details class="fold">
-          <summary>展开详细版：三层分拣漏斗与「防旧覆盖新」铁律</summary>
+          <summary>展开查看：具体分拣规则与防回流机制</summary>
           <div class="fold-body">
             <ul>
-              <li><strong>入口暂存层</strong>：文件进入 <code>_inbox/</code>，已归档对话按项目归属自动识别（自动排除 <code>tidy-log.md</code> 与 <code>curation-draft.json</code>，不会把系统日志误算作一辆车）。</li>
-              <li><strong>5 级车型 + 4 档热度</strong>：0 辆冷静、1–2 辆微温、3–5 辆偏热、≥6 辆红温冒烟闪烁，提醒你该做一次 30 秒清场。</li>
-              <li><strong>防旧覆盖新铁律</strong>：整理前先读现行 <code>AGENTS.md</code> 与 <code>docs/contracts/</code>；历史对话里已经被淘汰的做法直接标为「冲突拦截·已过时」放行消号，绝不倒灌回流。</li>
-              <li><strong>双出口闭环</strong>：不需要的放行消号（零文档改动）；有价值的按重要性分层：高频硬禁令写入常驻规则层，长篇文档归入 <code>docs/</code>，原始附件移入 <code>archive/</code> 并自动写入 <code>_INDEX.md</code>。</li>
+              <li><strong>暂存与正式目录分开</strong>：临时文件先放进暂存区，系统自动过滤内部日志文件，不把记录文件误当成待办。</li>
+              <li><strong>4 档积压提示</strong>：0 辆显示空闲，1–2 辆少量待办，3–5 辆建议清理，6 辆以上提示积压较多，提醒抽空集中清场。</li>
+              <li><strong>防旧覆盖新</strong>：永远以你最新定好的规则为准，不让半年前已经淘汰的旧做法倒回来覆盖现行文档。</li>
+              <li><strong>只留有用经验</strong>：不值得留的直接放行；有价值的才提炼成精简条目，按规则说明、正式文档和归档原件分别放好。</li>
             </ul>
           </div>
         </details>
@@ -592,20 +624,20 @@
 
       <div class="split-grid">
         <div class="pixel-box">
-          <span class="sec-tag">5 Vehicle Tiers</span>
-          <h3 style="margin:0 0 10px;color:#f8fafc;">5 种复古像素车型：一眼分清体量</h3>
-          <img class="pixel-img" src="./assets/fleet-5-tiers.png" alt="5 级像素车型图鉴" />
+          <span class="sec-tag">5 种车型分级</span>
+          <h3 style="margin:0 0 10px;color:#f8fafc;">按文件体积与对话轮数自动分车</h3>
+          <img class="pixel-img" src="./assets/fleet-5-tiers.png" alt="5 种像素车型大小对照图" />
           <div class="tier-strip" id="tier-strip-mount"></div>
         </div>
         <div class="pixel-box">
-          <span class="sec-tag">Dual Exit Protocol</span>
-          <h3 style="margin:0 0 10px;color:#f8fafc;">双出口机制：放行 zero-diff vs 回收晶体</h3>
-          <img class="pixel-img" src="./assets/action-release-vs-recycle.png" alt="放行与液压回收对决图" />
-          <p style="margin:12px 0 4px;font-size:13.5px;">
-            <strong>左边 · 放行：</strong>抬杆绿灯驶离，只更新本地独立消号游标，<strong>一个字都不会改动你的项目文档</strong>，保证已淘汰的废话不会再冒出来。
+          <span class="sec-tag">两种处理出口</span>
+          <h3 style="margin:0 0 10px;color:#f8fafc;">放行 vs 回收提炼</h3>
+          <img class="pixel-img" src="./assets/action-release-vs-recycle.png" alt="放行驶离与回收提炼对比图" />
+          <p style="margin:12px 0 6px;font-size:13.5px;">
+            <strong>左边 · 放行：</strong>确认不用留存或已经过时的对话，直接移出待办车位，<strong>绝不改动或删除你的任何原文件和项目文档</strong>（只在本机状态文件里记一条已处理标记，避免下次重复冒出）。
           </p>
           <p style="margin:6px 0 0;font-size:13.5px;">
-            <strong>右边 · 回收：</strong>黄黑液压重锤砸扁小车，压缩成 6 颗发光知识晶体飞入知识库——只提炼 5% 真正可复用的避坑规则与接口契约。
+            <strong>右边 · 回收提炼：</strong>把长对话里真正有价值的避坑经验和约定整理进项目文档，去掉冗长的寒暄与试错过程，同时保留原记录不丢失。
           </p>
         </div>
       </div>
@@ -614,57 +646,57 @@
     <section id="compare" class="block">
       <div class="sec-head">
         <div>
-          <span class="sec-tag">Capability Benchmark</span>
-          <h2>为什么它能把混乱变成秩序？横向能力对比</h2>
-          <p class="sec-lead">对比传统人工建文件夹、聊天记录无限堆积、以及普通 AI 一键总结，Pixel Parking 把“可视化调度 + 安全防回流”做到了工作流级确定性。</p>
+          <span class="sec-tag">对比看看</span>
+          <h2>对比看看省了多少事</h2>
+          <p class="sec-lead">把散落各处的聊天记录和下载文件统一过一遍，既不靠记忆硬撑，也不用担心旧做法把新文档弄乱。</p>
         </div>
       </div>
       <div class="pixel-box" style="overflow-x:auto;">
         <table class="cmp-table">
           <thead>
             <tr>
-              <th>对比维度</th>
-              <th>传统人工建文件夹</th>
-              <th>聊天记录直接堆积</th>
-              <th>普通 AI 自动总结</th>
+              <th>日常痛点</th>
+              <th>手动建文件夹</th>
+              <th>聊天记录直接堆着</th>
+              <th>普通 AI 全篇总结</th>
               <th>Pixel Parking 像素停车场</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>积压感知方式</strong></td>
-              <td>点开目录才知道多乱</td>
-              <td>历史越滚越长完全无感</td>
-              <td>盲目把旧记录全总结一遍</td>
-              <td class="hi">5 级车型 + 4 档热度灯（红温冒烟一眼告警）</td>
+              <td><strong>看不出积压多少</strong></td>
+              <td>一层层翻目录才知道有多乱</td>
+              <td>几十个对话标题混在一起没轻重</td>
+              <td>不分重要程度，一股脑全总结</td>
+              <td class="hi">5 种车型按大小排列，超过 6 辆自动高亮提醒清理</td>
             </tr>
             <tr>
-              <td><strong>过期结论防倒灌</strong></td>
-              <td>靠人脑记哪份已作废</td>
-              <td>搜到旧结论极易误信执行</td>
+              <td><strong>旧做法覆写新文档</strong></td>
+              <td>靠自己记住哪份已经作废</td>
+              <td>翻到旧结论容易误照着做</td>
               <td>常把几个月前的旧写法重新写回文档</td>
-              <td class="hi">防旧覆盖新铁律：先读现行基准，冲突直接拦截放行</td>
+              <td class="hi">先对照当前最新规则，冲突的旧结论直接建议放行</td>
             </tr>
             <tr>
-              <td><strong>知识提炼信噪比</strong></td>
-              <td>经常整篇备份，检索噪音大</td>
-              <td>95% 寒暄与试错过程淹没结论</td>
-              <td>生成又长又水的“正确的废话”</td>
-              <td class="hi">只留 5% 精华，硬禁令进规则层、长篇进 docs、原稿冷归档</td>
+              <td><strong>废话太多找不到重点</strong></td>
+              <td>整份原文扔进去，翻找很累</td>
+              <td>大量试错过程把关键结论淹没</td>
+              <td>容易写出又长又空的套话</td>
+              <td class="hi">放行绝不改文档；回收提炼只保留真正用得上的经验</td>
             </tr>
             <tr>
-              <td><strong>密钥泄露风险</strong></td>
-              <td>极易把测试 Key 一并提交 Git</td>
-              <td>对话中贴过的密钥长期裸奔</td>
-              <td>总结时可能直接复述密钥</td>
-              <td class="hi">内置 8 类高危凭证扫描，归档自动脱敏锁进 0600 本地保险箱</td>
+              <td><strong>误存密码与 API 密钥</strong></td>
+              <td>草稿里带了测试密钥容易忘删</td>
+              <td>对话里贴过的密钥长期留在记录里</td>
+              <td>总结时有时会把密钥原样复述出来</td>
+              <td class="hi">归档前自动扫描 8 类密码与 API 密钥，替你锁进本机私人保险箱</td>
             </tr>
             <tr>
-              <td><strong>系统资源与跨端</strong></td>
-              <td>纯手工零自动化</td>
-              <td>切项目翻找困难</td>
-              <td>绑定单一桌面客户端</td>
-              <td class="hi">零依赖 Node 22+、后台 0% CPU、兼容官方 Antigravity / DSH / 通用目录</td>
+              <td><strong>工具限制与资源占用</strong></td>
+              <td>全靠人工整理</td>
+              <td>换个工具就找不到历史记录</td>
+              <td>通常绑定单一网页或客户端</td>
+              <td class="hi">纯本地 Node.js 22+ 运行，切后台自动暂停渲染，多端可用</td>
             </tr>
           </tbody>
         </table>
@@ -674,25 +706,40 @@
     <section id="vault" class="block">
       <div class="sec-head">
         <div>
-          <span class="sec-tag">Local Secret Quarantine</span>
-          <h2>8 类高危密钥本地保险箱：把风险拦在归档之前</h2>
-          <p class="sec-lead">文件移入 <code>archive/</code> 或手动触发扫描时，系统在本地离线识别 8 类敏感凭证，原位置换为安全占位符，明文仅锁入权限为 <code>0600</code> 的本地保险箱日志。</p>
+          <span class="sec-tag">隐私与数据安全</span>
+          <h2>密码与 API 密钥防泄露：归档前先过安检</h2>
+          <p class="sec-lead">把文件移入暂存归档区或主动扫描时，程序会在本地识别 8 类常见密码与 API 密钥，原位置替换为安全提示符，明文仅保存在你的本机私人保险箱文件中。</p>
         </div>
       </div>
       <div class="pixel-box">
         <div class="split-grid" style="align-items:center;">
-          <img class="pixel-img" src="./assets/security-vault-pixel.png" alt="16-bit 像素风安全保险箱守卫图" />
+          <img class="pixel-img" src="./assets/security-vault-pixel.png" alt="本机密码与密钥安全保险箱示意图" />
           <div>
-            <p style="margin-top:0;"><strong>拦截范围覆盖 8 类常见凭证：</strong></p>
+            <p style="margin-top:0;"><strong>支持自动识别的 8 类敏感信息：</strong></p>
             <ul style="padding-left:18px;margin:8px 0 14px;color:#cbd5e1;font-size:13.5px;">
-              <li>PEM / RSA / OpenSSH / PGP 私钥块</li>
-              <li>OpenAI / Anthropic API Key (<code>sk-*</code>)</li>
-              <li>Google API Key (<code>AIza*</code>) 与 AWS Access Key (<code>AKIA*</code>)</li>
-              <li>GitHub Token / PAT (<code>ghp_*</code>, <code>github_pat_*</code>)</li>
-              <li>Slack Token、HTTP Bearer Token 与密码 / 恢复码赋值字段</li>
+              <li>PEM / RSA / OpenSSH / PGP 私钥文本</li>
+              <li>OpenAI / Anthropic API Key（<code>sk-*</code>）</li>
+              <li>Google API Key（<code>AIza*</code>）与 AWS Access Key（<code>AKIA*</code>）</li>
+              <li>GitHub 访问令牌（<code>ghp_*</code>、<code>github_pat_*</code>）</li>
+              <li>Slack 令牌、HTTP Bearer 令牌与密码 / 恢复码字段</li>
             </ul>
-            <pre class="code-block"># 一键扫描任意项目收件箱（默认只读预览；加 --apply 自动脱敏转存）
-npx pixel-parking --vault-scan /path/to/your-project</pre>
+            <pre class="code-block"># 扫描指定项目的暂存区（默认只预览不修改；加 --apply 才会执行替换转存）
+node bin/pixel-parking.mjs --vault-scan /path/to/your-project</pre>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-card">
+            <strong>1. 会不会删我的原文件？</strong>
+            <p>不会。「放行」只会把条目移出待办车位，绝不修改或删除你的任何原文件和项目文档；文件归位也只是帮你移到对应目录并记下迁移路径。</p>
+          </div>
+          <div class="faq-card">
+            <strong>2. 改错了能不能撤销？</strong>
+            <p>能。原始对话记录、归档文件本体和每一步迁移日志都完整保存在你自己的电脑里，随时可以对照记录找回并还原。</p>
+          </div>
+          <div class="faq-card">
+            <strong>3. 正常配置文件被误判成密码怎么办？</strong>
+            <p>放心，没有任何内容会被永久销毁。所有被拦截替换的内容都会原封不动存进你本机的私人保险箱文件，随时可以查回原文恢复。</p>
           </div>
         </div>
       </div>
@@ -701,41 +748,61 @@ npx pixel-parking --vault-scan /path/to/your-project</pre>
     <section id="install" class="block">
       <div class="sec-head">
         <div>
-          <span class="sec-tag">Cross-Platform &amp; Official Plugin</span>
-          <h2>三端适配：官方 Antigravity 桌面端、DSH 与通用目录全支持</h2>
-          <p class="sec-lead">不锁死任何特定宿主，只要有 Node.js 22+（零 <code>npm install</code>），macOS / Windows / Linux 都能在 30 秒内跑起来。</p>
+          <span class="sec-tag">本地安装与启动</span>
+          <h2>3 步本地体验与多平台使用</h2>
+          <p class="sec-lead">前提：本机安装好 <strong>Node.js 22+</strong>（无需额外安装第三方依赖包）。全程在你的电脑本地运行，不向任何外部服务器发送数据。</p>
         </div>
       </div>
       <div class="pixel-box">
-        <img class="pixel-img" src="./assets/cross-platform-pixel.png" alt="跨平台与三端接入空间站图" />
+        <img class="pixel-img" src="./assets/cross-platform-pixel.png" alt="多平台本地独立部署示意图" />
         <div class="split-grid" style="margin-top:16px;">
           <div class="tier-item">
-            <strong>模式 1 · 官方 Antigravity 桌面端 / CLI</strong>
-            <span>以<strong>严格只读</strong>方式读取官方索引库发现待整理对话；消号游标存在独立 <code>~/.pixel-parking/state.json</code>（绝不篡改官方数据库）；配套插件与 5 个 MCP 工具让官方 AI 直接帮你分拣。</span>
+            <strong>方式 A · 3 步先开本地演示沙盒（不动真实文件）</strong>
+            <span>克隆仓库后直接运行演示模式，在浏览器里查看并操作示例数据，完全不碰你电脑上的真实项目。</span>
             <pre class="code-block">git clone https://github.com/Left-vassal/pixel-parking.git
 cd pixel-parking
-./install.sh          # 自动安装插件与 MCP 至 ~/.gemini/config/plugins/
-node bin/pixel-parking.mjs</pre>
+node bin/pixel-parking.mjs --demo</pre>
           </div>
           <div class="tier-item">
-            <strong>模式 2 · 通用项目目录 / 即刻体验 Demo</strong>
-            <span>脱离特定客户端：Claude Code、Codex、Cursor、Obsidian 任意目录皆可用，一键生成标准目录骨架并启动 60fps 控制台。</span>
-            <pre class="code-block"># 零配置秒开 60fps 演练沙盒（不修改任何真实文件）
-node bin/pixel-parking.mjs --demo
+            <strong>方式 B · 官方 Antigravity 桌面端 / CLI 挂载</strong>
+            <span>安装后即可直接让 Antigravity 帮你读取并整理待办对话（绝不改写官方原数据库）。</span>
+            <pre class="code-block"># macOS / Linux 安装插件
+./install.sh
 
-# 或针对任意项目初始化骨架并启动
-node bin/pixel-parking.mjs --mode universal --cwd /path/to/project</pre>
+# Windows (PowerShell) 安装插件
+node scripts/install-plugin.mjs
+
+# 启动本地网页控制台
+node bin/pixel-parking.mjs</pre>
           </div>
         </div>
+
+        <div class="tier-item" style="margin-top:12px;">
+          <strong>方式 C · 任意普通项目文件夹（Claude Code / Codex / Cursor / Obsidian 通用）</strong>
+          <span>不挑客户端，在任意 macOS / Windows / Linux 项目目录里都能初始化收件区与索引并启动控制台；如果你在用配套的桌面端整合工作台，也可以看看 <a href="https://github.com/Left-vassal/dsh-antigravity-mode" target="_blank" rel="noopener">DSH Antigravity Mode</a>。</span>
+          <pre class="code-block"># 为指定项目创建暂存区与正式分区目录
+node bin/pixel-parking.mjs --init /path/to/your-project
+
+# 启动该项目的本地像素停车场控制台
+node bin/pixel-parking.mjs --mode universal --cwd /path/to/your-project</pre>
+        </div>
+
         <details class="fold">
-          <summary>展开详细版：官方 Antigravity 插件暴露的 5 个标准 MCP 工具</summary>
+          <summary>给开发者：插件与技术原理</summary>
           <div class="fold-body">
             <ul>
-              <li><code>parking_status</code>：读取项目热度、待处理车辆数，并支持一键补全目录骨架。</li>
-              <li><code>parking_list_pending</code>：列出带车位号（<code>A01</code>/<code>B01</code>）、5 级车型与已有预分拣建议的清单。</li>
-              <li><code>parking_write_draft</code>：把 AI 拟提炼的一句话摘要写入 <code>_inbox/curation-draft.json</code> 供人机协同审阅。</li>
-              <li><code>parking_move_inbox_file</code>：把杂物归位到 <code>docs/</code>、<code>assets/</code> 或 <code>archive/</code>（进冷归档自动触发安全脱敏）。</li>
-              <li><code>parking_mark_curated</code>：把已放行或提炼完的对话登记到独立游标消号，保持停车场冷静。</li>
+              <li><strong>5 个标准 MCP 工具</strong>（通过 <code>mcp/parking-mcp.mjs</code> 提供标准 stdio JSON-RPC 接口）：
+                <ul>
+                  <li><code>parking_status</code>：查询项目待办数量、积压状态，并支持补全目录结构。</li>
+                  <li><code>parking_list_pending</code>：输出车位号（<code>A01</code> / <code>B01</code>）、5 级车型与已有的预分拣草稿。</li>
+                  <li><code>parking_write_draft</code>：将拟提炼的一句话摘要写入 <code>_inbox/curation-draft.json</code> 等待确认。</li>
+                  <li><code>parking_move_inbox_file</code>：把 <code>_inbox/</code> 文件安全移动到 <code>docs/</code>、<code>assets/</code> 或 <code>archive/</code>，同步更新 <code>_INDEX.md</code> 与 <code>_inbox/tidy-log.md</code>；移入 <code>archive/</code> 时自动触发脱敏扫描。</li>
+                  <li><code>parking_mark_curated</code>：把已放行或提炼完的条目写入本地状态文件，避免下次重复出现。</li>
+                </ul>
+              </li>
+              <li><strong>项目目录结构</strong>：<code>_inbox/</code>（暂存区）、<code>docs/contracts/</code>（共享接口说明）、<code>assets/</code>（图片等素材）、<code>archive/</code>（历史归档原件）、<code>_INDEX.md</code>（资产迁移总索引）、<code>AGENTS.md</code>（项目规则）。</li>
+              <li><strong>官方库只读隔离</strong>：以 <code>{ readOnly: true }</code> 打开 <code>~/.gemini/antigravity/conversation_summaries.db</code>；已处理时间戳保存在独立的 <code>~/.pixel-parking/state.json</code>；保险箱日志写在仅本机当前用户可读写的 <code>~/.pixel-parking/vault/sensitive-archive.jsonl</code>（POSIX 权限 <code>0600</code>）。</li>
+              <li><strong>本地全套自动化校验命令</strong>：在仓库根目录运行 <code>node test/run-tests.mjs</code>（覆盖语法检查、8 类脱敏、模拟只读数据库、HTTP 接口、MCP 握手与隐私扫描）。</li>
             </ul>
           </div>
         </details>
@@ -745,7 +812,7 @@ node bin/pixel-parking.mjs --mode universal --cwd /path/to/project</pre>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div><strong>Pixel Parking</strong> · 16-Bit Pixel-Art Knowledge &amp; Inbox Triage Lot · MIT License</div>
+      <div><strong>Pixel Parking</strong> · 本地 AI 对话与暂存文件像素停车场 · MIT 开源协议</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
         <a href="https://github.com/Left-vassal/pixel-parking" target="_blank" rel="noopener">GitHub: Left-vassal/pixel-parking</a>
         <a href="https://github.com/Left-vassal/dsh-antigravity-mode" target="_blank" rel="noopener">DSH Antigravity Mode</a>
@@ -760,11 +827,11 @@ node bin/pixel-parking.mjs --mode universal --cwd /path/to/project</pre>
     if (navLogo) navLogo.append(createSpriteNode('mining', 'xs'));
 
     const tiers = [
-      { type: 'sports', name: '迷你跑车', file: '文件 < 50 KB', chat: '对话 < 10 步' },
-      { type: 'sedan',  name: '复古轿车', file: '50 – 500 KB', chat: '10 – 23 步' },
-      { type: 'van',    name: '厢式货车', file: '500 KB – 5 MB', chat: '24 – 43 步' },
-      { type: 'truck',  name: '重型大货车', file: '5 – 50 MB / 目录', chat: '44 – 79 步' },
-      { type: 'mining', name: '巨型矿卡', file: '文件 ≥ 50 MB', chat: '对话 ≥ 80 步' }
+      { type: 'sports', name: '迷你跑车', file: '文件 < 50 KB', chat: '< 5 轮（< 10 条）' },
+      { type: 'sedan',  name: '复古轿车', file: '50 – 500 KB', chat: '5 – 11 轮（10 – 23 条）' },
+      { type: 'van',    name: '厢式货车', file: '500 KB – 5 MB', chat: '12 – 21 轮（24 – 43 条）' },
+      { type: 'truck',  name: '重型大货车', file: '5 – 50 MB / 文件夹', chat: '22 – 39 轮（44 – 79 条）' },
+      { type: 'mining', name: '巨型矿卡', file: '文件 ≥ 50 MB', chat: '≥ 40 轮（≥ 80 条）' }
     ];
     const strip = document.getElementById('tier-strip-mount');
     if (strip) {

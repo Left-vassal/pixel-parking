@@ -249,18 +249,18 @@ function initialDemoState() {
     releasedCount: 0,
     filesMoved: 0,
     logs: [
-      '[知识晶体] 离屏位图缓存规范 -> AGENTS.md'
+      '已提炼 1 条经验：页面切到后台自动暂停动画，避免后台耗电'
     ],
     inbox: [
-      { key: 'file:spec-draft.md', kind: 'file', title: 'spec-draft.md', meta: '16 KB', vehicle: 'sports' },
-      { key: 'file:ui-sprites.zip', kind: 'file', title: 'ui-sprites.zip', meta: '2.4 MB', vehicle: 'van' },
-      { key: 'file:raw-logs.txt', kind: 'file', title: 'raw-logs.txt (含模拟密钥)', meta: '9.1 MB', vehicle: 'truck', hasSecret: true }
+      { key: 'file:spec-draft.md', kind: 'file', title: '新版本需求草稿.md', meta: '16 KB', vehicle: 'sports' },
+      { key: 'file:ui-sprites.zip', kind: 'file', title: '活动宣传配图包.zip', meta: '2.4 MB', vehicle: 'van' },
+      { key: 'file:raw-logs.txt', kind: 'file', title: '接口联调日志（含测试密钥）.txt', meta: '9.1 MB', vehicle: 'truck', hasSecret: true }
     ],
     chats: [
-      { key: 'chat:c1', id: 'c1', kind: 'chat', title: '全站渲染性能优化复盘', meta: '92 步', vehicle: 'mining', note: '', target: 'AGENTS.md' },
-      { key: 'chat:c2', id: 'c2', kind: 'chat', title: '跨模块数据契约版本升级', meta: '48 步', vehicle: 'truck', note: '', target: 'docs/contracts/v2.md' },
-      { key: 'chat:c3', id: 'c3', kind: 'chat', title: '旧版构建脚本临时排障', meta: '16 步', vehicle: 'sedan', note: '', target: '冲突拦截·已过时' },
-      { key: 'chat:c4', id: 'c4', kind: 'chat', title: '快速核对 CI 缓存命名', meta: '6 步', vehicle: 'sports', note: '', target: '无需沉淀' }
+      { key: 'chat:c1', id: 'c1', kind: 'chat', title: '官网加载卡顿排查与提速复盘', meta: '46 轮（92 条）', vehicle: 'mining', note: '', target: '团队常用规范' },
+      { key: 'chat:c2', id: 'c2', kind: 'chat', title: '新版接口字段与文档对齐讨论', meta: '24 轮（48 条）', vehicle: 'truck', note: '', target: '接口说明文档' },
+      { key: 'chat:c3', id: 'c3', kind: 'chat', title: '旧版打包方式排障（已淘汰）', meta: '8 轮（16 条）', vehicle: 'sedan', note: '', target: '已过时·建议放行' },
+      { key: 'chat:c4', id: 'c4', kind: 'chat', title: '临时确认发布清单顺序', meta: '3 轮（6 条）', vehicle: 'sports', note: '', target: '无需沉淀' }
     ]
   };
 }
@@ -288,10 +288,10 @@ export function mountPixelPlayground(rootEl) {
 
   const getHeat = () => {
     const total = model.inbox.length + model.chats.length;
-    if (total >= 6) return { id: 'overheat', label: '红温冒烟', total };
-    if (total >= 3) return { id: 'hot', label: '偏热', total };
-    if (total >= 1) return { id: 'warm', label: '微温', total };
-    return { id: 'calm', label: '冷静', total };
+    if (total >= 6) return { id: 'overheat', label: '积压较多', total };
+    if (total >= 3) return { id: 'hot', label: '建议清理', total };
+    if (total >= 1) return { id: 'warm', label: '少量待办', total };
+    return { id: 'calm', label: '空闲', total };
   };
 
   const shortLabel = (str) => {
@@ -683,32 +683,32 @@ export function mountPixelPlayground(rootEl) {
     const topHud = domEl('div', 'pg-hud');
     const leftHud = domEl('div', 'pg-hud-left');
     leftHud.append(
-      domEl('span', 'pg-hud-title', 'LIVE PLAYGROUND · 点击按钮亲眼看动画'),
-      domEl('span', `pg-heat-pill is-${heat.id}`, `热度：${heat.label} (${heat.total} 辆)`),
-      domEl('span', 'pg-stat-pill', `知识晶体：${model.crystals}`)
+      domEl('span', 'pg-hud-title', '在线交互演示 · 点击按钮体验整理流程'),
+      domEl('span', `pg-heat-pill is-${heat.id}`, `状态：${heat.label}（${heat.total} 辆）`),
+      domEl('span', 'pg-stat-pill', `已提炼经验：${model.crystals} 条`)
     );
     const rightHud = domEl('div', 'pg-hud-right');
     const aiBtn = document.createElement('button');
     aiBtn.type = 'button';
     aiBtn.className = 'px-btn is-blue';
-    aiBtn.textContent = 'AI 一键预分拣';
+    aiBtn.textContent = 'AI 自动预分类';
     aiBtn.onclick = () => {
       model.chats = model.chats.map(c => ({
         ...c,
-        note: c.target === '冲突拦截·已过时'
-          ? '检测到过期脚本结论，与现行方案冲突，建议直接「放行」零污染消号。'
+        note: c.target === '已过时·建议放行'
+          ? '这段旧做法已被最新规则取代，建议直接「放行」，避免旧结论覆盖新文档。'
           : c.target === '无需沉淀'
-            ? '一次性问答，无需占用规则层，建议直接「放行」。'
-            : `提炼完成：建议压缩写入 ${c.target}（只留 5% 精华规则）。`
+            ? '属于一次性临时问答，无需写入正式文档，建议直接「放行」。'
+            : `建议提炼核心结论并写入「${c.target}」，去掉冗长过程。`
       }));
-      model.logs.unshift('[AI 预分拣] 已为场内对话生成拟去向提案，可直接点「放行」或「回收」');
+      model.logs.unshift('AI 已完成预分类，可对照每张卡片的建议选择「放行」或「回收提炼」');
       render();
     };
 
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'px-btn';
-    resetBtn.textContent = '重置演练场';
+    resetBtn.textContent = '重新演示';
     resetBtn.onclick = () => {
       model = initialDemoState();
       selectedKey = '';
@@ -741,8 +741,8 @@ export function mountPixelPlayground(rootEl) {
       const clean = domEl('div', 'pg-empty');
       clean.append(
         createSpriteNode('sports', 'md'),
-        domEl('div', 'pg-empty-title', '停车场已清空！当前热度：冷静'),
-        domEl('div', 'pg-empty-sub', `累计放行 ${model.releasedCount} 辆，提炼 ${model.crystals} 颗知识晶体，归位 ${model.filesMoved} 份文件。点击右上角「重置演练场」再玩一次。`)
+        domEl('div', 'pg-empty-title', '当前待办已全部整理完毕'),
+        domEl('div', 'pg-empty-sub', `本次已放行 ${model.releasedCount} 条对话、提炼 ${model.crystals} 条经验、归位 ${model.filesMoved} 份文件。点击右上角「重新演示」可再次体验。`)
       );
       listWrap.append(clean);
     } else {
@@ -763,7 +763,7 @@ export function mountPixelPlayground(rootEl) {
         );
         const acts = domEl('div', 'pg-card-acts');
         if (item.kind === 'file') {
-          for (const [bKey, bTxt] of [['docs', '文档'], ['assets', '素材'], ['archive', '冷归档']]) {
+          for (const [bKey, bTxt] of [['docs', '正式文档'], ['assets', '图片素材'], ['archive', '暂存归档']]) {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'px-btn';
@@ -772,8 +772,8 @@ export function mountPixelPlayground(rootEl) {
               await triggerAnim([item.key], 'crush');
               model.inbox = model.inbox.filter(x => x.key !== item.key);
               model.filesMoved++;
-              const secNote = (bKey === 'archive' && item.hasSecret) ? ' [保险箱已拦截 2 组模拟密钥]' : '';
-              model.logs.unshift(`[_INDEX.md] _inbox/${item.title} -> ${bKey}/${item.title}${secNote}`);
+              const secNote = (bKey === 'archive' && item.hasSecret) ? '；保险箱已拦下 2 处测试密钥并妥善保存' : '';
+              model.logs.unshift(`文档已归位：「${item.title}」已移入${bTxt}${secNote}`);
               render();
             };
             acts.append(btn);
@@ -787,18 +787,18 @@ export function mountPixelPlayground(rootEl) {
             await triggerAnim([item.key], 'release');
             model.chats = model.chats.filter(x => x.key !== item.key);
             model.releasedCount++;
-            model.logs.unshift(`[放行消号] ${item.title} 已驶出停车场（零文档改动）`);
+            model.logs.unshift(`已放行：「${item.title}」已移出待办，未改原文档`);
             render();
           };
           const crushBtn = document.createElement('button');
           crushBtn.type = 'button';
           crushBtn.className = 'px-btn is-orange';
-          crushBtn.textContent = '回收';
+          crushBtn.textContent = '回收提炼';
           crushBtn.onclick = async () => {
             await triggerAnim([item.key], 'crush');
             model.chats = model.chats.filter(x => x.key !== item.key);
             model.crystals++;
-            model.logs.unshift(`[知识晶体 +1] 砸碎「${item.title}」提炼入库 -> ${item.target}`);
+            model.logs.unshift(`已提炼 1 条经验：「${item.title}」核心结论已写入${item.target}`);
             render();
           };
           acts.append(passBtn, crushBtn);
@@ -806,14 +806,14 @@ export function mountPixelPlayground(rootEl) {
         top.append(info, acts);
         card.append(top);
         if (item.note) {
-          card.append(domEl('div', 'pg-card-note', `[拟入 ${item.target}] ${item.note}`));
+          card.append(domEl('div', 'pg-card-note', `建议去向：${item.target} · ${item.note}`));
         }
         listWrap.append(card);
       }
     }
 
     const logBox = domEl('div', 'pg-log-box');
-    logBox.append(domEl('div', 'pg-log-head', '实时流转与保险箱日志 (_INDEX & Vault)'));
+    logBox.append(domEl('div', 'pg-log-head', '实时整理记录'));
     const logList = domEl('div', 'pg-log-items');
     for (const row of model.logs.slice(0, 7)) {
       logList.append(domEl('div', 'pg-log-row', row));
@@ -822,13 +822,13 @@ export function mountPixelPlayground(rootEl) {
       const clearAll = document.createElement('button');
       clearAll.type = 'button';
       clearAll.className = 'px-btn is-green pg-clear-all';
-      clearAll.textContent = `全部放行 (${model.chats.length} 辆)`;
+      clearAll.textContent = `全部放行（${model.chats.length} 辆）`;
       clearAll.onclick = async () => {
         const keys = model.chats.map(c => c.key);
         await triggerAnim(keys, 'release');
         model.releasedCount += model.chats.length;
         model.chats = [];
-        model.logs.unshift(`[批量放行] 全部待处理对话已清场驶离`);
+        model.logs.unshift('已全部放行：剩余待办对话已移出车位，未改动原文档');
         render();
       };
       logBox.append(logList, clearAll);
